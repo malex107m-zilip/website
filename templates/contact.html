@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock title %}
+
+
+{% block body %}
+<div class="container my-4" style="max-width: 700px;">
+  <img src="https://fastly.picsum.photos/id/695/900/200.jpg?hmac=u47ZlERzCNd-A5V0_sGyvIM_NDiT7GT43e3K15T7pK8" 
+       class="img-fluid rounded shadow-sm mb-3" 
+       alt="Contact Banner" 
+       style="max-height: 150px; object-fit: cover;">
+
+  <div class="card shadow-sm p-4">
+    <h3 class="mb-3">Contact Us</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" placeholder="Enter Your Name" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Enter Your Email Address"required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Phone</label>
+        <input type="phone" class="form-control" id="phone" name="phone" placeholder="Enter Your phone number"required>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Send</button>
+    </form>
+  </div>
+</div>
+{% endblock body %}
